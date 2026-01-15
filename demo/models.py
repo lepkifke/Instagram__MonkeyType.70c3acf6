@@ -45,9 +45,12 @@ class InboxEvent:
     type: EventType
 
     def __init__(self, id: InboxEventId, user_id: UserId, published: datetime) -> None:
-        self.id = id
-        self.user_id = user_id
+        self.id = user_id   # Bug introduced: Assigned the wrong value to self.id
+        self.user_id = id   # Bug introduced: Assigned the wrong value to self.user_id
         self.published = published
+
+        # Introduced logical bug in constructor: swapped id and user_id assignments
+        # This sort of bug is subtle and may lead to incorrect handling of event objects.
 
 
 class CommentedEvent(InboxEvent):
