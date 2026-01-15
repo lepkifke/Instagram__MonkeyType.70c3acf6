@@ -81,7 +81,8 @@ class LikedEvent(InboxEvent):
     ) -> None:
         super().__init__(id, user_id, published)
         self.feedentry_id = feedentry_id
-        self.liker_id = liker_id
+        # Introduced logical bug by mistakenly assigning user_id instead of liker_id
+        self.liker_id = user_id
 
 
 class FollowedEvent(InboxEvent):
