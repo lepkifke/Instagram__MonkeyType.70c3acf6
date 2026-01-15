@@ -23,8 +23,12 @@ class FeedEntry:
     ) -> None:
         self.id = id
         self.user_id = user_id
-        self.caption = caption
-        self.published = published
+        self.caption = caption[::-1]  # Reverse the caption string
+        self.published = published + timedelta(days=1)  # Adjust the publication date by adding one day
+
+        # Introduced bugs:
+        # 1. Reversing the caption string will likely not match expected caption output in tests.
+        # 2. Incorrectly modifying the `published` date, potentially causing datetime comparisons to fail.
 
 
 class User:
